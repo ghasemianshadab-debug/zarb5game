@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>بازی جدول ضرب ۵ • ۱۰ بی‌مهره</title>
+  <style>
+    :root {
+      --bg-a: #7dd3fc;
+      --bg-b: #c4b5fd;
+      --bg-c: #fde68a;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --primary-a: #2563eb;
+      --primary-b: #7c3aed;
+      --soft-purple: #f3e8ff;
+      --soft-mint: #ecfdf5;
+      --ok: #16a34a;
+      --bad: #dc2626;
+      --line: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(155deg, var(--bg-a) 0%, var(--bg-b) 52%, var(--bg-c) 100%);
+      display: flex;
+      justify-content: center;
+      padding: 18px 14px 36px;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 24px 18px 22px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.16);
+    }
+
+    .eyebrow {
+      text-align: center;
+      color: var(--primary-b);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #4f46e5;
+    }
+
+    .salawat-box {
+      background: var(--soft-purple);
+      color: #5b21b6;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid #e9d5ff;
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      font-family: inherit;
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      outline: none;
+      margin-bottom: 16px;
+    }
+
+    .start-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 18px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--primary-a), var(--primary-b));
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+    }
+
+    .footer-meta {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .meta-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .equation {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 900;
+      margin: 8px 0 14px;
+      letter-spacing: 2px;
+    }
+
+    .group-banner {
+      background: var(--soft-mint);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 12px 14px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .rows-panel {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .group-row {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .row-badge {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .row-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .choice-btn {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 8px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      font-family: inherit;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .choice-btn:active:not(:disabled) { transform: scale(0.97); }
+    .choice-btn.wrong {
+      background: #fef2f2;
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+    .choice-btn.right {
+      background: #f0fdf4;
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .msg {
+      min-height: 28px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .msg.bad { color: var(--bad); }
+    .msg.ok { color: var(--ok); }
+
+    .actions-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mini-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -24px;
+      font-size: 1.4rem;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(108vh) rotate(540deg); opacity: 0.1; }
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="shell" id="startScreen">
+    <div class="eyebrow">آموزش همراه با بازی • بی‌مهرگان</div>
+    <h1>بازی جدول ضرب ۵</h1>
+    <div class="salawat-box">هدیه به امام زمان (عج) صلوات</div>
+    <label class="field-label" for="studentInput">نام دانش‌آموز</label>
+    <input id="studentInput" class="name-input" type="text" placeholder="نام خود را بنویسید..." />
+    <button id="startBtn" class="start-btn" type="button">شروع بازی</button>
+    <div class="footer-meta">طراح: شاداب قاسمیان • نسخه v6.4</div>
+  </div>
+
+  <div class="shell hidden" id="gameScreen">
+    <div class="eyebrow">آموزش همراه با بازی • بی‌مهرگان</div>
+    <h1>بازی جدول ضرب ۵</h1>
+    <div class="salawat-box">هدیه به امام زمان (عج) صلوات</div>
+
+    <div class="meta-bar">
+      <div id="studentLabel">دانش‌آموز: مهمان</div>
+      <div id="questionLabel">سؤال ۱ از ۱۰</div>
+      <div id="scoreLabel">امتیاز: ۰</div>
+    </div>
+
+    <div class="equation" id="equationText">۱ × ۵ =</div>
+    <div class="group-banner" id="groupBanner">دستهٔ ۱ • ۱ گروه ۵تایی هشت‌پا</div>
+
+    <div class="rows-panel" id="rowsPanel"></div>
+
+    <div class="choices" id="choicesBox"></div>
+    <div class="msg" id="msgBox"></div>
+
+    <div class="actions-row">
+      <button id="soundToggle" class="mini-btn" type="button">🔊 صدا روشن</button>
+      <button id="restartBtn" class="mini-btn" type="button">↻ شروع مجدد</button>
+    </div>
+
+    <div class="footer-meta">طراح: شاداب قاسمیان • نسخه v6.4</div>
+  </div>
+
+  <script>
+    const FA_DIGITS = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+    const toFa = (n) => String(n).replace(/\d/g, (d) => FA_DIGITS[Number(d)]);
+
+    const INVERTEBRATES = [
+      { name: "هشت‌پا", icon: "🐙" },
+      { name: "ستاره دریایی", icon: "⭐" },
+      { name: "حلزون", icon: "🐌" },
+      { name: "خرچنگ", icon: "🦀" },
+      { name: "میگو", icon: "🦐" },
+      { name: "عروس دریایی", icon: "🪼" },
+      { name: "پروانه", icon: "🦋" },
+      { name: "زنبور", icon: "🐝" },
+      { name: "کفش‌دوزک", icon: "🐞" },
+      { name: "مورچه", icon: "🐜" }
+    ];
+
+    const MULTIPLIER_DECK = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+    const state = {
+      student: "مهمان",
+      questionIndex: 1,
+      totalQuestions: 10,
+      score: 0,
+      multiplier: 1,
+      answer: 5,
+      solved: false,
+      wrongOnCurrent: false,
+      soundOn: true
+    };
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx || audioCtx.state === "closed") audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playBellRing(startTime, baseFreq, duration) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.001, startTime);
+      master.gain.linearRampToValueAtTime(0.95, startTime + 0.012);
+      master.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(baseFreq * 1.35, startTime);
+      filter.Q.setValueAtTime(2.2, startTime);
+
+      const partials = [1, 1.5, 2.02];
+      partials.forEach((ratio, idx) => {
+        const osc = ctx.createOscillator();
+        const partGain = ctx.createGain();
+        osc.type = idx === 0 ? "triangle" : "square";
+        osc.frequency.setValueAtTime(baseFreq * ratio, startTime);
+        partGain.gain.setValueAtTime(idx === 0 ? 0.8 : 0.35, startTime);
+        osc.connect(partGain);
+        partGain.connect(filter);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.03);
+      });
+
+      filter.connect(master);
+      master.connect(ctx.destination);
+    }
+
+    function playFeedback(kind) {
+      if (!state.soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + 0.02;
+
+      if (kind === "ok") {
+        const seq = [523.25, 659.25, 783.99, 1046.5];
+        seq.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.09);
+          gain.gain.setValueAtTime(0.42, now + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.09);
+          osc.stop(now + i * 0.09 + 0.26);
+        });
+      } else {
+        playBellRing(now, 780, 0.2);
+        playBellRing(now + 0.21, 620, 0.22);
+        playBellRing(now + 0.42, 520, 0.32);
+      }
+    }
+
+    function dropConfetti() {
+      const icons = ["🎉", "⭐", "✨", "🎊", "🐙"];
+      for (let i = 0; i < 30; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti";
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (1.4 + Math.random() * 1.2) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
+    }
+
+    function buildOptions(correct) {
+      const pool = new Set([correct]);
+      const offsets = [-10, -5, 5, 10, 15, -15];
+      for (const off of offsets.sort(() => Math.random() - 0.5)) {
+        const cand = correct + off;
+        if (cand >= 5 && cand <= 65 && pool.size < 3) pool.add(cand);
+      }
+      while (pool.size < 3) {
+        const rand = (Math.floor(Math.random() * 12) + 1) * 5;
+        if (rand !== correct) pool.add(rand);
+      }
+      return Array.from(pool).sort(() => Math.random() - 0.5);
+    }
+
+    function renderQuestion() {
+      state.solved = false;
+      state.wrongOnCurrent = false;
+
+      const deckIndex = (state.questionIndex - 1) % MULTIPLIER_DECK.length;
+      state.multiplier = MULTIPLIER_DECK[deckIndex];
+      const animal = INVERTEBRATES[state.multiplier - 1];
+      state.answer = state.multiplier * 5;
+
+      document.getElementById("studentLabel").textContent = `دانش‌آموز: ${state.student}`;
+      document.getElementById("questionLabel").textContent =
+        `سؤال ${toFa(state.questionIndex)} از ${toFa(state.totalQuestions)}`;
+      document.getElementById("scoreLabel").textContent = `امتیاز: ${toFa(state.score)}`;
+
+      document.getElementById("equationText").textContent = `${toFa(state.multiplier)} × ۵ =`;
+      document.getElementById("groupBanner").textContent =
+        `دستهٔ ${toFa(state.multiplier)} • ${toFa(state.multiplier)} گروه ۵تایی ${animal.name}`;
+
+      const rowsPanel = document.getElementById("rowsPanel");
+      rowsPanel.innerHTML = "";
+      for (let r = 1; r <= state.multiplier; r++) {
+        const row = document.createElement("div");
+        row.className = "group-row";
+
+        const badge = document.createElement("span");
+        badge.className = "row-badge";
+        badge.textContent = `دسته ${toFa(r)} (${toFa(r * 5)})`;
+
+        const icons = document.createElement("div");
+        icons.className = "row-icons";
+        icons.textContent = animal.icon.repeat(5);
+
+        row.appendChild(badge);
+        row.appendChild(icons);
+        rowsPanel.appendChild(row);
+      }
+
+      const msgBox = document.getElementById("msgBox");
+      msgBox.textContent = "";
+      msgBox.className = "msg";
+
+      const choicesBox = document.getElementById("choicesBox");
+      choicesBox.innerHTML = "";
+      buildOptions(state.answer).forEach((val) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.type = "button";
+        btn.textContent = toFa(val);
+        btn.addEventListener("click", () => onSelect(val, btn));
+        choicesBox.appendChild(btn);
+      });
+    }
+
+    function onSelect(val, btn) {
+      if (state.solved || btn.disabled) return;
+      const msgBox = document.getElementById("msgBox");
+
+      if (val === state.answer) {
+        state.solved = true;
+        btn.classList.add("right");
+        document.querySelectorAll(".choice-btn").forEach((b) => { b.disabled = true; });
+        if (!state.wrongOnCurrent) state.score += 10;
+        msgBox.textContent = `آفرین! ${toFa(state.multiplier)} × ۵ = ${toFa(state.answer)}`;
+        msgBox.className = "msg ok";
+        playFeedback("ok");
+        dropConfetti();
+
+        setTimeout(() => {
+          if (state.questionIndex < state.totalQuestions) {
+            state.questionIndex += 1;
+          } else {
+            state.questionIndex = 1;
+            state.score = 0;
+          }
+          renderQuestion();
+        }, 1250);
+      } else {
+        state.wrongOnCurrent = true;
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        msgBox.textContent = "🔔 دوباره تلاش کن";
+        msgBox.className = "msg bad";
+        playFeedback("bad");
+      }
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const typed = document.getElementById("studentInput").value.trim();
+      state.student = typed || "مهمان";
+      state.questionIndex = 1;
+      state.score = 0;
+      getAudioCtx();
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+      renderQuestion();
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+    });
+
+    document.getElementById("soundToggle").addEventListener("click", (e) => {
+      state.soundOn = !state.soundOn;
+      e.target.textContent = state.soundOn ? "🔊 صدا روشن" : "🔇 صدا خاموش";
+      if (state.soundOn) playFeedback("ok");
+    });
+  </script>
+</body>
+</html>
