@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
-  <title>بازی جدول ضرب ۵ • ۱۰ بی‌مهره</title>
+  <title>آموزش ضرب همراه با بازی: بی‌مهرگان</title>
   <style>
     :root {
       --bg-a: #7dd3fc;
@@ -165,32 +165,18 @@
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 12px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .row-badge {
-      background: #eef2ff;
-      color: #3730a3;
-      border: 1px solid #c7d2fe;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      white-space: nowrap;
+      justify-content: center;
     }
 
     .row-icons {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 6px;
-      flex: 1;
-      font-size: 1.5rem;
+      gap: 8px;
+      font-size: 1.65rem;
       line-height: 1;
     }
 
@@ -272,17 +258,17 @@
 </head>
 <body>
   <div class="shell" id="startScreen">
-    <div class="eyebrow">آموزش همراه با بازی • بی‌مهرگان</div>
+    <div class="eyebrow">آموزش ضرب همراه با بازی: بی‌مهرگان</div>
     <h1>بازی جدول ضرب ۵</h1>
     <div class="salawat-box">هدیه به امام زمان (عج) صلوات</div>
     <label class="field-label" for="studentInput">نام دانش‌آموز</label>
     <input id="studentInput" class="name-input" type="text" placeholder="نام خود را بنویسید..." />
     <button id="startBtn" class="start-btn" type="button">شروع بازی</button>
-    <div class="footer-meta">طراح: شاداب قاسمیان • نسخه v6.4</div>
+    <div class="footer-meta">طراح: شاداب قاسمیان • نسخه v6.5</div>
   </div>
 
   <div class="shell hidden" id="gameScreen">
-    <div class="eyebrow">آموزش همراه با بازی • بی‌مهرگان</div>
+    <div class="eyebrow">آموزش ضرب همراه با بازی: بی‌مهرگان</div>
     <h1>بازی جدول ضرب ۵</h1>
     <div class="salawat-box">هدیه به امام زمان (عج) صلوات</div>
 
@@ -293,7 +279,7 @@
     </div>
 
     <div class="equation" id="equationText">۱ × ۵ =</div>
-    <div class="group-banner" id="groupBanner">دستهٔ ۱ • ۱ گروه ۵تایی هشت‌پا</div>
+    <div class="group-banner" id="groupBanner">۱ دسته ۵تایی هشت‌پا</div>
 
     <div class="rows-panel" id="rowsPanel"></div>
 
@@ -305,7 +291,7 @@
       <button id="restartBtn" class="mini-btn" type="button">↻ شروع مجدد</button>
     </div>
 
-    <div class="footer-meta">طراح: شاداب قاسمیان • نسخه v6.4</div>
+    <div class="footer-meta">طراح: شاداب قاسمیان • نسخه v6.5</div>
   </div>
 
   <script>
@@ -449,7 +435,7 @@
 
       document.getElementById("equationText").textContent = `${toFa(state.multiplier)} × ۵ =`;
       document.getElementById("groupBanner").textContent =
-        `دستهٔ ${toFa(state.multiplier)} • ${toFa(state.multiplier)} گروه ۵تایی ${animal.name}`;
+        `${toFa(state.multiplier)} دسته ۵تایی ${animal.name}`;
 
       const rowsPanel = document.getElementById("rowsPanel");
       rowsPanel.innerHTML = "";
@@ -457,15 +443,10 @@
         const row = document.createElement("div");
         row.className = "group-row";
 
-        const badge = document.createElement("span");
-        badge.className = "row-badge";
-        badge.textContent = `دسته ${toFa(r)} (${toFa(r * 5)})`;
-
         const icons = document.createElement("div");
         icons.className = "row-icons";
         icons.textContent = animal.icon.repeat(5);
 
-        row.appendChild(badge);
         row.appendChild(icons);
         rowsPanel.appendChild(row);
       }
